@@ -1,30 +1,45 @@
-/* Base Page Settings */
+/* ========================= */
+/* BASE PAGE SETTINGS */
+/* ========================= */
+
+/* Removes default browser spacing and centers content */
 body,
 html {
   margin: 0;
   padding: 0;
   height: 100%;
-  background-color: #fdffbe; /* --light-yellow */
-  color: #000; /* --black */
+  background-color: #fdffbe; /* Light yellow background */
+  color: #000; /* Black text */
   font-family: "Poppins", sans-serif;
+
+  /* Centers content horizontally and vertically */
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
+/* ========================= */
+/* HOME SCREEN */
+/* ========================= */
+
+/* Layout styling for the home/start screen */
 #home-screen {
   display: flex;
-  flex-direction: column;
+  flex-direction: column; /* Stack elements vertically */
   align-items: center;
   justify-content: center;
   text-align: center;
+
   width: 100%;
   height: 100vh;
-  /* padding: 20px;*/
+
   background-color: #fdffbe;
 }
 
-/* Title Styles */
+/* ========================= */
+/* TITLE STYLES */
+/* ========================= */
+
 h1 {
   font-size: 123px;
   font-weight: 700;
@@ -32,130 +47,201 @@ h1 {
   margin: 0 0 20px 0;
 }
 
-/* Description Styles */
+/* ========================= */
+/* DESCRIPTION TEXT */
+/* ========================= */
+
 .description {
   font-size: 30px;
   font-weight: 400;
   line-height: 42px;
+
   margin-bottom: 50px;
   max-width: 800px;
 }
 
-/* Button-like Box Styles */
+/* ========================= */
+/* START BUTTON */
+/* ========================= */
+
+/* Styles the fake button on the home screen */
 .button-box {
-  background-color: #d3d3d3; /* A grey/silver color for the button */
+  background-color: #d3d3d3; /* Grey background */
+
   padding: 30px 60px;
   border-radius: 15px;
+
   font-size: 30px;
   font-weight: 500;
   line-height: 38px;
+
   cursor: pointer;
   display: inline-block;
 }
 
+/* ========================= */
+/* QUESTION SCREEN */
+/* ========================= */
+
+/* Layout for the question page */
 #question-screen {
   display: flex;
   flex-direction: column;
+
   align-items: center;
   justify-content: center;
+
   height: 100vh;
   width: 100vw;
-  gap: 40px; /* Space between text and buttons */
+
+  gap: 40px; /* Space between question and answers */
+
   background-color: white;
 }
 
-/* Question Text Container */
+/* ========================= */
+/* QUESTION TEXT */
+/* ========================= */
+
+/* Styles the question itself */
 #question-text {
   width: 1155px;
   height: 147px;
+
   display: flex;
   justify-content: center;
   align-items: center;
+
   font-family: "Poppins", sans-serif;
   font-size: 64px;
   font-weight: 600;
+
   color: #000;
   text-align: center;
 }
 
-/* 2x2 Grid Container */
+/* ========================= */
+/* ANSWER GRID */
+/* ========================= */
+
+/* Creates a 2x2 grid for answer choices */
 .answers-grid {
   display: grid;
+
   grid-template-columns: repeat(2, 659px);
   grid-template-rows: repeat(2, 200px);
-  gap: 30px; /* Adjust gap to match your design */
+
+  gap: 30px;
 }
 
-/* Individual Answer Boxes */
+/* ========================= */
+/* ANSWER BOXES */
+/* ========================= */
+
+/* Shared styling for every answer button */
 .answer-box {
   width: 659px;
   height: 200px;
+
   display: flex;
   justify-content: center;
   align-items: center;
-  border-radius: 20px; /* Rounded corners as seen in your image */
+
+  border-radius: 20px;
+
   font-family: "Poppins", sans-serif;
   font-size: 30px;
   font-weight: 500;
+
   cursor: pointer;
 }
 
-/* Background Colors */
+/* ========================= */
+/* ANSWER COLORS */
+/* ========================= */
+
+/* Different background colors for answer buttons */
 .yellow {
   background-color: #fee79a;
 }
+
 .red {
   background-color: #ffb3b3;
 }
+
 .green {
   background-color: #c1e7c1;
 }
+
 .blue {
   background-color: #a2d2ff;
 }
 
 /* ========================= */
-/* RESULT SCREEN STYLING */
+/* RESULT SCREEN */
 /* ========================= */
 
+/* Fullscreen result page styling */
 #result-screen {
   width: 100vw;
   height: 100vh;
+
   background-color: #a2d2ff;
+
   display: flex;
   justify-content: center;
   align-items: center;
+
   text-align: center;
+
   overflow: hidden;
 }
 
+/* Container for all result elements */
 .result-container {
   width: 100%;
   max-width: 1400px;
+
   display: flex;
   flex-direction: column;
+
   align-items: center;
+
   gap: 60px;
   padding: 40px;
 }
 
-/* Main Title */
+/* ========================= */
+/* RESULT TITLE */
+/* ========================= */
+
+/* Main personality result heading */
 #result-title {
   font-size: 85px;
   font-family: "Poppins", sans-serif;
   font-weight: 700;
+
   line-height: 104px;
   text-transform: uppercase;
+
   margin: 0;
   color: #000;
 }
 
-/* White Description Box */
+/* ========================= */
+/* DESCRIPTION BOX */
+/* ========================= */
+
+/* White rounded box containing personality explanation */
 .result-description-box {
   width: 1220px;
   min-height: 280px;
+
   background-color: #f3f3f3;
+
   border-radius: 45px;
+
+  /* Slight upward movement */
   transform: translateY(-25px);
 
   display: flex;
@@ -163,28 +249,45 @@ h1 {
   align-items: center;
 
   padding: 50px 70px;
+
+  /* Keeps padding inside width */
   box-sizing: border-box;
 }
 
-/* Description Text */
+/* ========================= */
+/* RESULT DESCRIPTION TEXT */
+/* ========================= */
+
 #result-description {
   font-size: 30px;
   font-family: "Poppins", sans-serif;
   font-weight: 500;
+
   line-height: 50px;
+
   color: #000;
   margin: 0;
+
+  /* Slight vertical adjustment */
   transform: translateY(-5px);
 }
 
-/* Footer Text */
+/* ========================= */
+/* FOOTER TEXT */
+/* ========================= */
+
+/* Text explaining the Big Five personality model */
 .result-footer {
   font-size: 30px;
   font-family: "Poppins", sans-serif;
   font-weight: 400;
+
   line-height: 42px;
+
   text-transform: uppercase;
+
   color: #000;
   max-width: 1200px;
+
   transform: translateY(-60px);
 }

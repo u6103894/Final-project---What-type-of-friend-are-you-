@@ -1,4 +1,7 @@
+// Keeps track of which question the user is currently on
 let currentQuestionIndex = 0;
+
+// Stores the score for each personality type
 let scores = {
   "The Cloud 9 friend": 0,
   "The Google Calendar friend": 0,
@@ -6,19 +9,32 @@ let scores = {
   "Therapist friend": 0,
   "The Overthinker friend": 0,
 };
+
+// Sets up the serial connection for external button input
 const connection = SimpleWebSerial.setupSerialConnection({
   requestAccessOnPageLoad: true,
   baudRate: 9600,
 });
+
+// Listens for incoming button presses from hardware
 connection.on("opcio", (data) => {
   console.log("Received button:", data);
+
+  // Sends the button data to the main input handler
   handleInput(data);
 });
 
+// =========================
+// QUIZ DATA
+// =========================
+
+// Array containing all quiz questions and answers
 const quizData = [
   {
     q: "1. When trying something new, you usually:",
     cat: "The Cloud 9 friend",
+
+    // Answer options shown to the user
     options: [
       "A. Feel excited and curious",
       "B. Feel cautious but willing",
@@ -26,6 +42,8 @@ const quizData = [
       "D. Avoid it if possible",
     ],
   },
+
+  // Additional questions follow the same structure...
   {
     q: "2. Your workspace is usually:",
     cat: "The Google Calendar friend",
@@ -36,6 +54,7 @@ const quizData = [
       "D. Chaotic",
     ],
   },
+
   {
     q: "3. At social gatherings, you tend to:",
     cat: "Golden Retriever friend",
@@ -46,6 +65,7 @@ const quizData = [
       "D. Avoid interaction",
     ],
   },
+
   {
     q: "4. When someone is upset, you:",
     cat: "Therapist friend",
@@ -56,6 +76,7 @@ const quizData = [
       "D. Stay out of it",
     ],
   },
+
   {
     q: "5. When plans change suddenly:",
     cat: "The Overthinker friend",
@@ -168,45 +189,75 @@ const quizData = [
   },
 ];
 
+// =========================
+// HANDLE USER INPUT
+// =========================
+
+// Handles both hardware button presses and mouse clicks
 function handleInput(buttonId) {
+  // If the user is on the home screen
   if (gameState === "HOME") {
+    // Switch to question mode
     gameState = "QUESTION";
+
+    // Show the first question
     showQuestion();
   } else if (gameState === "QUESTION") {
-    // Reduce opacity of the pressed button by 50%
+    // Get all answer buttons
     const answerBoxes = document.querySelectorAll(".answer-box");
+
+    // Reduce opacity of the selected answer for visual feedback
     if (answerBoxes[buttonId]) {
       answerBoxes[buttonId].style.opacity = 0.5;
     }
 
-    // Map button 0-3 to points 4, 3, 2, 1
+    // Converts button index into points:
+    // Button 0 = 4 points
+    // Button 1 = 3 points
+    // Button 2 = 2 points
+    // Button 3 = 1 point
     const points = 4 - parseInt(buttonId);
+
+    // Get the personality category linked to the question
     const trait = quizData[currentQuestionIndex].cat;
+
+    // Add points to the correct personality score
     scores[trait] += points;
 
+    // Move to the next question
     currentQuestionIndex++;
 
-    // Add a delay to show the opacity change before the next question appears
+    // Small delay before loading the next screen
     setTimeout(() => {
+      // If there are more questions left
       if (currentQuestionIndex < quizData.length) {
+        // Show the next question
         showQuestion();
       } else {
+        // Otherwise show the final result
         showResults();
       }
     }, 500);
   }
 }
 
+// =========================
+// SHOW FINAL RESULTS
+// =========================
+
 function showResults() {
+  // Change the current game state
   gameState = "RESULT";
+
+  // Display the result screen
   showScreen("result");
 
-  // Find highest score
+  // Find which personality has the highest score
   let topTrait = Object.keys(scores).reduce((a, b) =>
     scores[a] > scores[b] ? a : b,
   );
 
-  // Personality descriptions
+  // Descriptions for each personality type
   const personalityDescriptions = {
     "The Google Calendar friend":
       "Their entire life is organized down to the minute. They have reminders for reminders, somehow never miss deadlines, and genuinely feel peace after cleaning their room. If the group trip survives, it’s because of them.",
@@ -224,58 +275,82 @@ function showResults() {
       "Their mind never fully logs off. They analyze every text, every tone change, and every awkward interaction like it’s a crime documentary. But because they feel everything deeply, they’re also incredibly emotionally aware and empathetic.",
   };
 
-  // Set title
+  // Displays the result title
   document.getElementById("result-title").innerHTML =
     "YOU ARE<br>" + topTrait.toUpperCase();
 
-  // Set description
+  // Displays the result description
   document.getElementById("result-description").innerText =
     personalityDescriptions[topTrait];
 }
 
-// Ensure you have a 'gameState' variable initialized
+// =========================
+// GAME STATE
+// =========================
+
+// Keeps track of which screen the user is on
 let gameState = "HOME";
 
-// Update the DOM to show the correct page
+// =========================
+// SCREEN SWITCHING
+// =========================
+
+// Shows the correct screen and hides the others
 function showScreen(screenName) {
+  // Show or hide the home screen
   document.getElementById("home-screen").style.display =
     screenName === "home" ? "block" : "none";
+
+  // Show or hide the question screen
   document.getElementById("question-screen").style.display =
     screenName === "question" ? "flex" : "none";
+
+  // Show or hide the result screen
   document.getElementById("result-screen").style.display =
     screenName === "result" ? "block" : "none";
 }
 
+// =========================
+// DISPLAY QUESTIONS
+// =========================
+
 function showQuestion() {
-  // Switch to the correct screen
+  // Switch to the question screen
   showScreen("question");
 
-  // Get the data for the current question
+  // Get current question data
   const currentData = quizData[currentQuestionIndex];
 
-  // 1. Set the question text
+  // Display the question text
   document.getElementById("question-text").innerText = currentData.q;
 
-  // 2. Select the container and clear old content
+  // Select the answer container
   const optionsContainer = document.getElementById("answers");
+
+  // Clear previous answers
   optionsContainer.innerHTML = "";
+
+  // Apply the grid layout class
   optionsContainer.className = "answers-grid";
 
-  // 3. Define the specific colors for the 4 slots
+  // Colors used for each answer button
   const colorClasses = ["yellow", "red", "green", "blue"];
 
-  // 4. Create and append the 4 answer boxes
+  // Create all answer buttons dynamically
   currentData.options.forEach((optText, index) => {
+    // Create a new div element
     const div = document.createElement("div");
 
-    // Add the class 'answer-box' for size/layout, and the color class for the background
+    // Add styling classes
     div.className = `answer-box ${colorClasses[index]}`;
+
+    // Set the answer text
     div.innerText = optText;
 
-    // Optional: Add an event listener here if you need to detect clicks
-    // manually instead of relying solely on the Serial input
+    // Allows answers to be clicked with the mouse
     div.onclick = () => handleInput(index);
 
+    // Add the answer button to the page
     optionsContainer.appendChild(div);
   });
 }
