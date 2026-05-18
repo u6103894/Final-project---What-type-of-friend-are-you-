@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="stylesheet" href="css/style.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  </head>
+  <body>
+    <div id="game-container">
+      <div id="home-screen" class="screen">
+        <h1>WHAT TYPE OF<br />FRIEND ARE YOU?</h1>
+        <p class="description">
+          This test will make you and your friends<br />
+          discover your true personalities by answering<br />
+          a series of questions
+        </p>
+        <div class="button-box">PRESS ANY BUTTON<br />TO START</div>
+      </div>
+
+      <div id="question-screen" class="screen" style="display: none">
+        <h2 id="question-text"></h2>
+        <div id="answers"></div>
+      </div>
+
+      <div id="result-screen" class="screen" style="display: none">
+        <div class="result-container">
+          <h1 id="result-title"></h1>
+
+          <div class="result-description-box">
+            <p id="result-description"></p>
+          </div>
+
+          <p class="result-footer">
+            THIS TEST IS BASED ON THE BIG FIVE PERSONALITY TRAITS OCEAN:
+            <br />
+            OPENNESS, CONSCIENTIOUSNESS, EXTRAVERSION, AGREEABLENESS AND
+            NEUROTICISM
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/simple-web-serial.min.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>
